@@ -1,0 +1,11 @@
+.DS_Store
+Thumbs.db
+
+.retry
+
+ansible/inventories/host_vars/*.yml
+
+!ansible/inventories/host_vars/*.example.yml
+
+.env
+.env.*

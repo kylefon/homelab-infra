@@ -1,0 +1,23 @@
+---
+- name: Create nginx directory
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+  loop:
+   - /opt/homelab/nginx
+   - /opt/homelab/nginx/conf.d
+- name: Deploy nginx config files
+  ansible.builtin.template:
+    src: nginx-service.conf.j2
+    dest: "/opt/homelab/nginx/conf.d/{{ item.key }}.conf"
+  loop: "{{ services | dict2items }}"
+  notify: Restart nginx
+- name: Deploy docker compose file
+  ansible.builtin.template:
+    src: docker-compose.yml.j2
+    dest: /opt/homelab/nginx/docker-compose.yml
+  notify: Restart nginx
+- name: Start container
+  community.docker.docker_compose_v2:
+    project_src: /opt/homelab/nginx
+    state: present

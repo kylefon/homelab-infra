@@ -1,0 +1,13 @@
+- name: Create main folder
+  ansible.builtin.file:
+    path: /opt/homelab/vaultwarden
+    state: directory
+- name: Deploy docker compose file
+  ansible.builtin.template:
+    src: docker-compose.yml.j2
+    dest: /opt/homelab/vaultwarden/docker-compose.yml
+  notify: Restart vaultwarden
+- name: Run docker compose
+  community.docker.docker_compose_v2:
+    project_src: /opt/homelab/vaultwarden
+    state: present

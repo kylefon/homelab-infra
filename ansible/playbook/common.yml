@@ -1,0 +1,5 @@
+- name: Deploy essentials
+  hosts: oracle
+  become: true
+  roles:
+   - common

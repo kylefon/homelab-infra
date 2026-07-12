@@ -1,0 +1,16 @@
+- name: Create main directory
+  ansible.builtin.file:
+    path: /opt/homelab/n8n_data
+    owner: 1000
+    group: 1000
+    mode: "0755"
+    state: directory
+- name: Deploy docker compose file
+  ansible.builtin.template:
+    src: docker-compose.yml.j2
+    dest: /opt/homelab/n8n_data/docker-compose.yml
+  notify: Restart n8n
+- name: Run docker compose
+  community.docker.docker_compose_v2:
+    project_src: /opt/homelab/n8n_data
+    state: present

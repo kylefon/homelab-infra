@@ -1,0 +1,16 @@
+network: homelab
+timezone: Asia/Manila
+
+services:
+  uptime-kuma:
+    subdomain: kuma
+    port: 3001
+
+  vaultwarden:
+    subdomain: warden
+    port: 80
+
+  n8n:
+    subdomain: n8n
+    port: 5678
+

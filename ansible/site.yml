@@ -1,0 +1,10 @@
+---
+- name: Deploy full homelab
+  hosts: oracle
+  become: true
+  roles:
+   - common
+   - docker
+   - uptime-kuma
+   - vaultwarden
+   - nginx

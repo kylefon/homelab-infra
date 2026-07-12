@@ -1,0 +1,4 @@
+- name: Restart uptime-kuma
+  community.docker.docker_compose_v2:
+    project_src: /opt/homelab/uptime-kuma
+    state: restarted

@@ -1,0 +1,6 @@
+- name: Deploy Uptime-Kuma
+  hosts: oracle
+  become: true
+
+  roles:
+   - uptime-kuma

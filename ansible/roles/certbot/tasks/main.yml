@@ -1,0 +1,28 @@
+- name: Create directory
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+  loop:
+   - /opt/homelab/certbot
+   - /opt/homelab/certs
+   - /etc/letsencrypt/secrets
+- name: Deploy Cloudflare credenentials
+  ansible.builtin.template:
+    src: cloudflare.ini.j2
+    dest: /etc/letsencrypt/secrets/cloudflare.ini
+- name: Deploy docker compose file
+  ansible.builtin.template:
+    src: docker-compose.yml.j2
+    dest: /opt/homelab/certbot/docker-compose.yml
+- name: Add certbot autorenew
+  ansible.builtin.cron:
+    name: "Certbot renew"
+    user: root
+    hour: "3"
+    minute: "0"
+    weekday: "0"
+    job: "certbot renew -n -q && docker exec nginx nginx -s reload"
+- name: Start container
+  community.docker.docker_compose_v2:
+    project_src: /opt/homelab/certbot
+    state: present

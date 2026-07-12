@@ -1,0 +1,61 @@
+- name: Update and upgrade apt packages
+  ansible.builtin.apt:
+    upgrade: dist
+    update_cache: yes
+    cache_valid_time: 86400
+- name: Install firewall
+  ansible.builtin.apt:
+    name: ufw
+    state: present
+    update_cache: yes
+- name: Allow SSH connections
+  community.general.ufw:
+    rule: allow
+    port: "22"
+    proto: tcp
+- name: Allow HTTP connections
+  community.general.ufw:
+    rule: allow
+    port: "80"
+- name: Allow HTTPS connections
+  community.general.ufw:
+    rule: allow
+    port: "443"
+- name: Enable and deny UFW by default
+  community.general.ufw:
+    state: enabled
+    default: deny
+- name: Reload firewall
+  ansible.builtin.command: ufw reload
+- name: Show UFW status
+  ansible.builtin.command: ufw status verbose
+  register: ufw_status
+- name: Print UFW status
+  ansible.builtin.debug:
+    var: ufw_status.stdout_lines
+- name: Create admin user
+  ansible.builtin.user:
+    name: "{{ user_name }}"
+    state: present
+    groups: sudo
+    append: yes
+    shell: /bin/bash
+- name: Set authorized key for new user
+  ansible.posix.authorized_key:
+    user: "{{ user_name }}"
+    key: "{{ lookup('file', '~/.ssh/public-oracle.key.pub') }}"
+- name: Allow new user passwordless
+  ansible.builtin.lineinfile:
+    path: /etc/sudoers.d/ansible
+    line: "{{ user_name }} ALL=(ALL) NOPASSWD: ALL"
+    create: yes
+- name: Harden SSH config
+  ansible.builtin.lineinfile:
+    path: /etc/ssh/sshd_config
+    regexp: "{{ item.regexp }}"
+    line: "{{ item.line }}"
+  loop:
+   - { regexp: '^PermitRootLogin', line: 'PermitRootLogin no' }
+   - { regexp: '^PasswordAuthentication', line: 'PasswordAuthentication no'}
+   - { regexp: '^PubkeyAuthentication', line: 'PubkeyAuthentication yes'}
+  notify: Restart SSH

@@ -1,0 +1,4 @@
+- name: Restart n8n
+  community.docker.docker_compose_v2:
+    project_src: /opt/homelab/n8n_data
+    state: restarted

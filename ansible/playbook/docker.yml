@@ -1,0 +1,5 @@
+- name: Deploy docker
+  hosts: oracle
+  become: true
+  roles:
+   - docker

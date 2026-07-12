@@ -1,0 +1,5 @@
+- name: Deploy certbot
+  hosts: oracle
+  become: true
+  roles:
+   - certbot

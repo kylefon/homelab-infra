@@ -1,0 +1,6 @@
+- name: Deploy n8n
+  hosts: oracle
+  become: true
+
+  roles:
+   - n8n
