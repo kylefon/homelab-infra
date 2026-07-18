@@ -2,9 +2,12 @@
 - name: Deploy full homelab
   hosts: oracle
   become: true
+  vars_files:
+   - inventories/group_vars/vault.yml
   roles:
    - common
    - docker
    - uptime-kuma
    - vaultwarden
    - nginx
+   - n8n

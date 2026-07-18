@@ -3,9 +3,11 @@
     upgrade: dist
     update_cache: yes
     cache_valid_time: 86400
-- name: Install firewall
+- name: Install common packages
   ansible.builtin.apt:
-    name: ufw
+    name:
+      - git
+      - ufw
     state: present
     update_cache: yes
 - name: Allow SSH connections
