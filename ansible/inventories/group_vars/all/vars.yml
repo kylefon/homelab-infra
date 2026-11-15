@@ -14,3 +14,6 @@ services:
     subdomain: n8n
     port: 5678
 
+  floci:
+    subdomain: floci
+    port: 4566

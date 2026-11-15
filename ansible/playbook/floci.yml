@@ -1,0 +1,6 @@
+- name: Deploy Floci
+  hosts: oracle
+  become: true
+
+  roles:
+   - floci

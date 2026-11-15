@@ -1,0 +1,13 @@
+- name: Create main folder
+  ansible.builtin.file:
+    path: /opt/homelab/floci
+    state: directory
+- name: Deploy docker compose file
+  ansible.builtin.template:
+    src: docker-compose.yml.j2
+    dest: /opt/homelab/floci/docker-compose.yml
+  notify: Restart floci
+- name: Run docker compose
+  community.docker.docker_compose_v2:
+    project_src: /opt/homelab/floci
+    state: present
