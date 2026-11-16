@@ -17,3 +17,7 @@ services:
   floci:
     subdomain: floci
     port: 4566
+
+  floci-aws-ui:
+    subdomain: aws-ui
+    port: 4500
