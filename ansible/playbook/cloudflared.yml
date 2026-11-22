@@ -1,0 +1,6 @@
+- name: Deploy Cloudflared
+  hosts: oracle
+  become: true
+
+  roles:
+   - cloudflared

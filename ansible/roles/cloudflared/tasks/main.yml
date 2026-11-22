@@ -1,0 +1,20 @@
+- name: Create main folder
+  ansible.builtin.file:
+    path: /opt/homelab/cloudflared
+    state: directory
+- name: Deploy docker compose file
+  ansible.builtin.template:
+    src: docker-compose.yml.j2
+    dest: /opt/homelab/cloudflared/docker-compose.yml
+  notify: Restart cloudflared
+- name: Create CLoudflare Tunnel environment file
+  ansible.builtin.copy:
+    dest: /opt/homelab/cloudflared/.env
+    content: TUNNEL_TOKEN={{ cloudflared_token }}
+    owner: root
+    group: root
+    mode: '0600'
+- name: Run docker compose
+  community.docker.docker_compose_v2:
+    project_src: /opt/homelab/cloudflared
+    state: present
