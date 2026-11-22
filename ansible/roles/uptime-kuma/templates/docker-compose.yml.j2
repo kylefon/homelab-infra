@@ -3,8 +3,6 @@ services:
     image: louislam/uptime-kuma:2
     container_name: uptime-kuma
     restart: always
-    ports:
-      - "3001:3001"  # This maps the container port "3001" to the host port "3001"
     volumes:
       - /opt/homelab/uptime-kuma/data:/app/data  # Configuring persistent storage
     environment:
