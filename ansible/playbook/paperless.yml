@@ -1,0 +1,6 @@
+- name: Deploy Paperless-ngx
+  hosts: oracle
+  become: true
+
+  roles:
+   - paperless

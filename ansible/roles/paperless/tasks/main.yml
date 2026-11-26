@@ -1,0 +1,27 @@
+- name: Create main folder
+  ansible.builtin.file:
+    path: /opt/homelab/paperless
+    state: directory
+- name: Create Paperless environment file
+  ansible.builtin.copy:
+    dest: /opt/homelab/paperless/.env
+    content: |
+      POSTGRES_DB={{ paperless_db_name }}
+      POSTGRES_USER={{ paperless_db_user }}
+      POSTGRES_PASSWORD={{ paperless_db_password }}
+      PAPERLESS_DBPASS={{ paperless_db_password }}
+      PAPERLESS_TIME_ZONE={{ timezone }}
+      PAPERLESS_SECRET_KEY={{ paperless_secret_key }}
+    owner: root
+    group: root
+    mode: '0600'
+  no_log: true
+- name: Deploy docker compose file
+  ansible.builtin.template:
+    src: docker-compose.yml.j2
+    dest: /opt/homelab/paperless/docker-compose.yml
+  notify: Restart paperless-ngx
+- name: Run docker compose
+  community.docker.docker_compose_v2:
+    project_src: /opt/homelab/paperless
+    state: present

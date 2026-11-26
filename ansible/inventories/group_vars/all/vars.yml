@@ -1,23 +1,37 @@
 network: homelab
 timezone: Asia/Manila
+paperless_db_name: paperless
+paperless_db_user: paperless
+paperless_db_password: "{{ vault_paperless_db_password }}"
+paperless_secret_key: "{{ paperless_secret_key }}"
 
 services:
   uptime-kuma:
     subdomain: kuma
     port: 3001
+    upstream: uptime-kuma
 
   vaultwarden:
     subdomain: warden
     port: 80
+    upstream: vaultwarden
 
   n8n:
     subdomain: n8n
     port: 5678
+    upstream: n8n
 
   floci:
     subdomain: floci
     port: 4566
+    upstream: floci
 
   floci-aws-ui:
     subdomain: aws-ui
     port: 4500
+    upstream: floci-aws-ui
+
+  paperless-ngx:
+    subdomain: paperless
+    port: 8000
+    upstream: webserver

@@ -1,0 +1,4 @@
+- name: Restart paperless-ngx
+  community.docker.docker_compose_v2:
+    project_src: /opt/homelab/paperless
+    state: restarted

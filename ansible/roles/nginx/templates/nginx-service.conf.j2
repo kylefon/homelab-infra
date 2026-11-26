@@ -30,7 +30,7 @@ server {
     add_header Strict-Transport-Security "max-age=63072000" always;
 
     location / {
-        proxy_pass http://{{ item.key }}:{{ item.value.port }};
+        proxy_pass http://{{ item.value.upstream }}:{{ item.value.port }};
 
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;
